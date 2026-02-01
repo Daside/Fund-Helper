@@ -1,0 +1,77 @@
+{
+    "qrcode": "https://weixin.qq.com/g/AQYAAJ6MTRw1pI-31LPYqSQWV83WDBv6qoauh5ALGiV2Vmx6KQsFffBuIMERFqH7",
+    "tgGroup": "https://t.me/choose_funds_chat",
+    "qqGroup": "951222618",
+    "tip": null,
+    "htmlTip": "<div>大家一起发财，欢迎使用养基估值助手！</div>",
+    "list": [
+        {
+            "version": "1.3.1",
+            "type": 1,
+            "content": [
+                {
+                    "type": 1,
+                    "content": "持仓明细中可点击对应股票跳转至网站详情。"
+                },
+                {
+                    "type": 1,
+                    "content": "合并单位净值与累计净值，详情中增加日增长率。"
+                },
+                {
+                    "type": 1,
+                    "content": "页面布局调整。"
+                }
+            ]
+        },
+        {
+            "version": "1.3.0",
+            "type": 2,
+            "content": [
+                {
+                    "type": 2,
+                    "content": "调整基金接口，支持当日实际净值，已更新的基金会有√提示。"
+                },
+                {
+                    "type": 2,
+                    "content": "角标支持自定义功能，单个、全部、收益率、收益额，随心所欲。"
+                },
+                {
+                    "type": 1,
+                    "content": "支持查看历史更新日志功能。"
+                }
+            ]
+        },
+        {
+            "version": "1.2.0",
+            "type": 2,
+            "content": [
+                {
+                    "type": 2,
+                    "content": "新增查看基金详情功能，点击基金名称即可查看估值图、走势图等相关信息。"
+                },
+                {
+                    "type": 2,
+                    "content": "新增基金配置信息的导入导出功能。"
+                },
+                {
+                    "type": 1,
+                    "content": "修复页面布局中的bug。"
+                }
+            ]
+        },
+        {
+            "version": "1.0.1",
+            "type": 1,
+            "content": [
+                {
+                    "type": 2,
+                    "content": "新增查看持有收益功能， 添加持仓成本后， 可以统计持仓总收益。"
+                },
+                {
+                    "type": 1,
+                    "content": "修复设置页面中的bug。"
+                }
+            ]
+        }
+    ]
+}

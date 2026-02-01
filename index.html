@@ -1,0 +1,145 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#5b8ff9">
+    <meta name="keywords" content="基金,自选基金,自选基金助手,基金助手,自选,fund,funds,实时">
+    <meta name="description"
+        content="自选基金助手可以实时查看您关注的基金，助您快速获取实时数据，可以用来查看您的自选基金的实时估值情况，可以自由的增减自选基金。">
+    <title>养基估值助手</title>
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+    <style>
+        body {
+            padding: 15px;
+        }
+
+        .content {
+            width: 800px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 850px) {
+
+            .content {
+                width: 100%;
+            }
+
+        }
+
+        h1 {
+            margin-top: 50px;
+        }
+
+        .img-row {
+            margin: 10px;
+            text-align: center;
+        }
+
+        .img-row img {
+            max-width: 100%;
+        }
+
+        #content>p {
+            margin: 6px 0;
+        }
+
+        #qrcode {
+            width: 200px;
+            height: 200px;
+            padding: 10px 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="content">
+        <h1>自选基金助手</h1>
+        <p>自选基金助手，实时查看您关注的基金，助您快速获取实时数据</p>
+        <div class="img-row">
+            <img style="margin: 10px;" src="https://gitee.com/rabt/Picture/raw/master/img/20201016093442.png"
+                alt="主要功能">
+        </div>
+        <div class="img-row">
+            <img style="margin: 10px;" src="https://gitee.com/rabt/Picture/raw/master/img/20200717165330.png"
+                alt="主界面1">
+        </div>
+
+        <div class="img-row">
+            <img style="margin: 10px;" src="https://gitee.com/rabt/Picture/raw/master/img/20200916120011.png"
+                alt="主界面2">
+        </div>
+        <div class="img-row">
+            <img style="margin: 10px;" src="https://gitee.com/rabt/Picture/raw/master/img/20200916120012.png"
+                alt="主界面3">
+        </div>
+        <div class="img-row">
+            <img style="margin: 10px;" src="https://gitee.com/rabt/Picture/raw/master/img/20200907111218.png"
+                alt="主界面4">
+        </div>
+        <div class="img-row">
+            <img style="margin: 10px;" src="https://gitee.com/rabt/Picture/raw/master/img/20200907111226.png"
+                alt="主界面5">
+        </div>
+        <div id="content">
+            <h2>交流反馈</h2>
+            <p>微信群二维码</p>
+            <div id="qrcode"></div>
+            <h2>更新说明</h2>
+            <div>
+                <div v-for="el in changelog.list" :key="el.version">
+                    <h3>{{el.version}}</h3>
+                    <ul>
+                        <li v-for="(i, ind) in el.content" :key="ind">
+                            {{i.content}}
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- <h3>v1.8.0</h3>
+        <ul>
+            <li>新增查看基金详情功能，点击基金名称即可查看估值图、走势图等相关信息。</li>
+            <li>新增基金配置信息的导入导出功能。</li>
+            <li>修复页面布局中的bug。</li>
+        </ul> -->
+
+
+        <h2>隐私协议</h2>
+
+        <p><a href="https://x2rr.github.io/funds/privacy.html">点击跳转</a></p>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.12"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="./lib/qrcode.min.js"></script>
+    <script>
+        var vm = new Vue({
+            el: "#content",
+            data: {
+                changelog: {}
+            },
+            mounted() {
+                $.ajax({
+                    type: "get",
+                    url: "./src/common/changeLog.json",
+                    dataType: "json",
+                    success: (data) => {
+                        this.changelog = data;
+                        var qrcode = new QRCode('qrcode', {
+                            text: data.qrcode,
+                            width: 200,
+                            height: 200,
+                        });
+                    },
+                    error: function () {}
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
